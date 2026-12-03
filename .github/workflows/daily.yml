@@ -2,7 +2,7 @@ name: Daily good-morning card
 
 on:
   schedule:
-    # 台北時間 05:47 / 06:07 / 06:27 啟動，產圖後等到 06:30 才推送。
+    # 台北時間 05:47 / 06:07 / 06:27 啟動；若太早觸發，產圖後等到 05:51 才推送。
     # GitHub 排程可能延遲或漏跑，所以設多個時間點；當天已推送過的會自動跳過
     - cron: "47 21 * * *"
     - cron: "7 22 * * *"
@@ -68,10 +68,10 @@ jobs:
         if: ${{ !steps.check.outputs.skip }}
         run: ./publish.sh "Card ${{ steps.check.outputs.today }}"
 
-      - name: Wait until 06:30 Taipei
+      - name: Wait until 05:51 Taipei
         if: ${{ !steps.check.outputs.skip && github.event_name == 'schedule' }}
         run: |
-          target=$(TZ=Asia/Taipei date -d "today 06:30" +%s)
+          target=$(TZ=Asia/Taipei date -d "today 05:51" +%s)
           now=$(date +%s)
           [ "$now" -lt "$target" ] && sleep $((target - now)) || true
 
